@@ -1,6 +1,12 @@
 console.log("I am ALIVE! HAHAHAHAHAHAHAHAHAHAHAHA")
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+const birdPlayer = new Image()
+birdPlayer.src = "static/frame-1.png"
+const pipe = new Image()
+pipe.src = "static/pipe.png"
+const pipeflipped = new Image()
+pipeflipped.src = "static/pipeflipped.png"
 let x = 0;
 let y = 30;
 let Xwall = 380;
@@ -11,41 +17,18 @@ let scoreTrue = false;
 up = false;
 score = 0;
 gameover = false;
-let birdColor = "yellow";
 function draw() {
-    ctx.fillStyle = birdColor;
-    let bird = ctx.fillRect(xplayer, y, 20, 20);
+    let bird = ctx.drawImage(birdPlayer, xplayer, y, 40, 40)
 }
 function newWall() {
-    WH = Math.floor(Math.random() * (canvas.height - 200) + 50);
-}
-function changeSkin(skin) {
-    switch (skin) {
-        case "yellow":
-            birdColor = "yellow";
-            break;
-        case "red":
-            birdColor = "red";
-            break;
-        case "blue":
-            birdColor = "blue";
-            break;
-        case "orange":
-            birdColor = "orange";
-            break;
-        default:
-            birdColor = "yellow";
-            break;
-    }
+    WH = Math.floor(Math.random() * (canvas.height - 100));
 }
 function drawWall() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     draw();
-    ctx.fillStyle = "green";
-    let wallOne = ctx.fillRect(Xwall, wallY, 20, WH);
+    let wallOne = ctx.drawImage(pipeflipped, Xwall, wallY, 40, WH);
     let secondWH = 400-WH-100;
-    ctx.fillStyle = "green";
-    let wallTwo = ctx.fillRect(Xwall, WH + 100, 20, secondWH);
+    let wallTwo = ctx.drawImage(pipe, Xwall, WH + 100, 40, secondWH);
 }
 function moveWall() {
     Xwall -= 1;
@@ -56,8 +39,19 @@ function moveWall() {
         scoreTrue = false;
     }
 }
-const regJump = document.addEventListener("keydown", async (event) => {
-    if (event.key === "ArrowUp" || event.key === "w" || event.key === " ") {
+function startGame() {
+    const regJump = document.addEventListener("keydown", async (event) => {
+        if (event.key === "ArrowUp" || event.key === "w" || event.key === " ") {
+            for (let i = 0; i < 25; i++) {
+                y -= 3;
+                await new Promise(resolve => setTimeout(resolve, 400 / 60));
+                draw();
+            }
+            up = true;
+            await new Promise(resolve => setTimeout(resolve, 10000 / 60));
+        }
+    });
+    const tapJump = canvas.addEventListener("click", async (event) => {
         for (let i = 0; i < 25; i++) {
             y -= 3;
             await new Promise(resolve => setTimeout(resolve, 400 / 60));
@@ -65,18 +59,7 @@ const regJump = document.addEventListener("keydown", async (event) => {
         }
         up = true;
         await new Promise(resolve => setTimeout(resolve, 10000 / 60));
-    }
-});
-const tapJump = canvas.addEventListener("click", async (event) => {
-    for (let i = 0; i < 25; i++) {
-        y -= 3;
-        await new Promise(resolve => setTimeout(resolve, 400 / 60));
-        draw();
-    }
-    up = true;
-    await new Promise(resolve => setTimeout(resolve, 10000 / 60));
-});
-function startGame() {
+    });
     console.log("I am ALIVE! HAHAHAHAHAHAHAHAHAHAHAHA (again)")
     x = 0;
     y = 30;
