@@ -17,7 +17,7 @@ function draw() {
     let bird = ctx.fillRect(xplayer, y, 20, 20);
 }
 function newWall() {
-    WH = Math.floor(Math.random() * (canvas.height - 200) - 50);
+    WH = Math.floor(Math.random() * (canvas.height - 200) + 50);
 }
 function changeSkin(skin) {
     switch (skin) {
@@ -56,19 +56,8 @@ function moveWall() {
         scoreTrue = false;
     }
 }
-function startGame() {
-    const regJump = document.addEventListener("keydown", async (event) => {
-        if (event.key === "ArrowUp" || event.key === "w" || event.key === " ") {
-            for (let i = 0; i < 25; i++) {
-                y -= 3;
-                await new Promise(resolve => setTimeout(resolve, 400 / 60));
-                draw();
-            }
-            up = true;
-            await new Promise(resolve => setTimeout(resolve, 10000 / 60));
-        }
-    });
-    const tapJump = canvas.addEventListener("click", async (event) => {
+const regJump = document.addEventListener("keydown", async (event) => {
+    if (event.key === "ArrowUp" || event.key === "w" || event.key === " ") {
         for (let i = 0; i < 25; i++) {
             y -= 3;
             await new Promise(resolve => setTimeout(resolve, 400 / 60));
@@ -76,7 +65,18 @@ function startGame() {
         }
         up = true;
         await new Promise(resolve => setTimeout(resolve, 10000 / 60));
-    });
+    }
+});
+const tapJump = canvas.addEventListener("click", async (event) => {
+    for (let i = 0; i < 25; i++) {
+        y -= 3;
+        await new Promise(resolve => setTimeout(resolve, 400 / 60));
+        draw();
+    }
+    up = true;
+    await new Promise(resolve => setTimeout(resolve, 10000 / 60));
+});
+function startGame() {
     console.log("I am ALIVE! HAHAHAHAHAHAHAHAHAHAHAHA (again)")
     x = 0;
     y = 30;
