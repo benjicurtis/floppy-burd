@@ -43,7 +43,7 @@ function drawWall() {
     draw();
     ctx.fillStyle = "green";
     let wallOne = ctx.fillRect(Xwall, wallY, 20, WH);
-    let secondWH = WH-100;
+    let secondWH = 400-WH-100;
     ctx.fillStyle = "green";
     let wallTwo = ctx.fillRect(Xwall, WH + 100, 20, secondWH);
 }
