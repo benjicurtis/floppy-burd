@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird</title>
+    <link href="static/style.css" rel="stylesheet">
+</head>
+<body style="background-color: burlywood; color: white; text-align: center;">
+    <h1>Play Flappy Bird</h1>
+        <button class="start-button" id="startButton" onclick="startGame()">Start Game</button>
+    <h3 id="score">0</h3>
+    <div class="menu">
+        <button class="skin-button-red" id="redSkin" onclick="changeSkin('red')" >Red</button>
+        <button class="skin-button-blue" id="blueSkin" onclick="changeSkin('blue')">Blue</button>
+        <button class="skin-button-yellow" id="yellowSkin" onclick="changeSkin('yellow')">Yellow</button>
+        <button class="skin-button-orange" id="orangeSkin" onclick="changeSkin('orange')">Orange</button>
+    </div>
+    <canvas id="game" width="400" height="400"></canvas>
+    <script src="static/script.js"></script>
+</body>
+</html>
