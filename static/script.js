@@ -17,7 +17,7 @@ function draw() {
     let bird = ctx.fillRect(xplayer, y, 20, 20);
 }
 function newWall() {
-    WH = Math.floor(Math.random() * (canvas.height - 50));
+    WH = Math.floor(Math.random() * (canvas.height - 200) - 50);
 }
 function changeSkin(skin) {
     switch (skin) {
@@ -43,7 +43,7 @@ function drawWall() {
     draw();
     ctx.fillStyle = "green";
     let wallOne = ctx.fillRect(Xwall, wallY, 20, WH);
-    let secondWH = 400-WH-100;
+    let secondWH = WH-100;
     ctx.fillStyle = "green";
     let wallTwo = ctx.fillRect(Xwall, WH + 100, 20, secondWH);
 }
