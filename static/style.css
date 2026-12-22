@@ -2,33 +2,6 @@
     background-color: skyblue;
     border:3px solid #000000;
 }
-.menu {
-    background-color: rgb(121, 140, 147);
-    border:3px solid #000000;
-    width: 400px;
-    margin: auto;
-    text-align: center;
-}
-.skin-button-red {
-    background-color: rgb(248, 0, 0);
-    border:2px solid #ffffff;
-    color:aliceblue;
-}
-.skin-button-blue {
-    background-color: rgb(0, 4, 248);
-    border:2px solid #ffffff;
-    color:aliceblue;
-}
-.skin-button-yellow {
-    background-color: rgb(174, 163, 0);
-    border:2px solid #ffffff;
-    color:aliceblue;
-}
-.skin-button-orange {
-    background-color: rgb(248, 186, 0);
-    border:2px solid #ffffff;
-    color:aliceblue;
-}
 .start-button {
     background-color: rgb(109, 109, 109);
     border:2px solid #ffffff;
